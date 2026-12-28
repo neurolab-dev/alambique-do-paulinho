@@ -37,6 +37,8 @@ const arquivos = [
   // foto de produto (rapadura) — recategorizada em 2026-08-15, era rotulada
   // "destilacao" por engano (ver comentário em src/data/jornada.ts)
   ["midia/fotos/processo/rapadura-formas-01.jpg", "public/midia/fotos/processo/rapadura-formas-01.jpg"],
+  // açúcar secando ao sol — recorte da foto enviada pelo Tiago em 2026-12-28 (Instagram)
+  ["midia/fotos/produtos/acucar-secagem.webp", "public/midia/fotos/produtos/acucar-secagem.webp"],
   // fotos de boi/carro de boi usadas na seção Lugar
   ["midia/fotos/processo/carro-de-boi-cana-01.jpg", "public/midia/fotos/processo/carro-de-boi-cana-01.jpg"],
   ["midia/fotos/lugar/carroca-antiga-01.jpg", "public/midia/fotos/lugar/carroca-antiga-01.jpg"],

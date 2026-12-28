@@ -65,7 +65,7 @@ export function CartaoProduto({ produto }: { produto: Produto }) {
         ) : (
           <FotoOuVago
             src={produto.imagens[0]}
-            alt={foto ? `${produto.tipo} ${produto.nome}, produzida na Fazenda Cêrco` : `Rótulo da ${produto.tipo} ${produto.nome}`}
+            alt={foto ? (produto.imagemAlt ?? `${produto.nome} da Fazenda Cêrco`) : `Rótulo da ${produto.tipo} ${produto.nome}`}
             inicial={produto.nome.charAt(0)}
             foto={foto}
           />
