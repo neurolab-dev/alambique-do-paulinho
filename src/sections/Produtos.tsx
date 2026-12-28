@@ -1,7 +1,7 @@
 import { CabecaSecao } from "@/components/ui/CabecaSecao";
 import { CartaoProduto } from "@/components/CartaoProduto";
 import { Revelar } from "@/components/ui/Revelar";
-import { produtos } from "@/data/produtos";
+import { informacaoCachacas, produtos } from "@/data/produtos";
 
 export function Produtos() {
   const cachacas = produtos.filter((p) => p.categoria === "cachaca");
@@ -25,6 +25,10 @@ export function Produtos() {
             </Revelar>
           ))}
         </div>
+
+        <p className="mx-auto mt-e6 max-w-prose text-center text-sm text-texto-suave">
+          {informacaoCachacas}
+        </p>
 
         <div className="mt-e8 grid grid-cols-1 gap-e4 sm:grid-cols-2">
           {outros.map((produto, indice) => (

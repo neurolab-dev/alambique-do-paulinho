@@ -13,7 +13,7 @@ export const mensagensWhatsapp = {
   geral: () =>
     "Olá! Vi o site do Alambique do Paulinho e quero saber mais.",
   produto: (nomeProduto: string) =>
-    `Olá! Vi o site do Alambique do Paulinho e tenho interesse na ${nomeProduto}.`,
+    `Olá! Vi o site do Alambique do Paulinho e tenho interesse neste produto: ${nomeProduto}.`,
   revenda: () =>
     "Olá! Sou lojista/bar e quero saber sobre revenda dos produtos do Alambique do Paulinho.",
 };

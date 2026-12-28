@@ -8,8 +8,8 @@ export type Produto = {
   tipo: string;
   /** "cachaca" fica na fileira de 4 lado a lado; "outro" (açúcar, rapadura) ganha cartão com galeria de fotos. */
   categoria: "cachaca" | "outro";
-  /** null = nota de sabor ainda não confirmada pelo produtor (placeholder). */
-  notaSabor: string | null;
+  /** Só fatos confirmados. null = ainda sem descrição; o cartão convida a perguntar no WhatsApp. */
+  descricao: string | null;
   /**
    * Uma foto ocupa o cartão todo; duas dividem o cartão ao meio. Só fotos que
    * existem: quadro vazio parece defeito para quem visita.
@@ -21,13 +21,18 @@ export type Produto = {
   imagemAlt?: string;
 };
 
+/** Vale para todas as cachaças; aparece uma vez só, logo abaixo da fileira. */
+export const informacaoCachacas =
+  "Todas as cachaças são feitas sem açúcar, sem conservantes e sem aromatizantes industrializados. Vendidas em garrafa de 1 litro; para volumes maiores, fale com a gente.";
+
 export const produtos: Produto[] = [
   {
     slug: "bananinha",
     nome: "Bananinha",
     tipo: "Cachaça de alambique",
     categoria: "cachaca",
-    notaSabor: null, // TODO(placeholder): nota de sabor, aguardando o produtor
+    descricao:
+      "Destilada junto com a fruta: a banana vai para a caldeira com a garapa fermentada da cana-de-açúcar. Tem aroma marcante e notas de banana, sem ser doce.",
     imagens: ["marca/rotulo-bananinha.jpg"],
   },
   {
@@ -35,7 +40,8 @@ export const produtos: Produto[] = [
     nome: "Brejeira",
     tipo: "Cachaça de alambique",
     categoria: "cachaca",
-    notaSabor: null, // TODO(placeholder): nota de sabor, aguardando o produtor
+    descricao:
+      "A cachaça tradicional da casa: só a garapa fermentada da cana-de-açúcar, destilada sem adição de mais nada.",
     imagens: ["marca/rotulo-brejeira.jpg"],
   },
   {
@@ -43,7 +49,8 @@ export const produtos: Produto[] = [
     nome: "Umburana",
     tipo: "Cachaça de alambique",
     categoria: "cachaca",
-    notaSabor: null, // TODO(placeholder): nota de sabor, aguardando o produtor
+    // TODO(placeholder): tempo de envelhecimento, aguardando o produtor
+    descricao: "Depois de destilada, é envelhecida em barril de umburana.",
     imagens: ["marca/rotulo-umburana.jpg"],
   },
   {
@@ -51,7 +58,8 @@ export const produtos: Produto[] = [
     nome: "Capim Santo",
     tipo: "Cachaça de alambique",
     categoria: "cachaca",
-    notaSabor: null, // TODO(placeholder): nota de sabor, aguardando o produtor
+    descricao:
+      "Destilada junto com a planta: o capim-santo vai para a caldeira com a garapa fermentada da cana-de-açúcar e deixa seu aroma e suas notas na cachaça.",
     imagens: ["marca/rotulo-capim-santo.jpg"],
   },
   {
@@ -59,7 +67,8 @@ export const produtos: Produto[] = [
     nome: "Açúcar orgânico",
     tipo: "Açúcar",
     categoria: "outro",
-    notaSabor: null,
+    descricao:
+      "Feito da garapa da cana moída, que apura no tacho durante várias horas até cristalizar. Depois é espalhado, seco e ensacado. Vendido por quilo.",
     // TODO(placeholder): foto do produto acabado, aguardando o cliente — ver docs/shot-list.md
     imagens: ["midia/fotos/produtos/acucar-secagem.webp"],
     imagemTipo: "foto",
@@ -70,7 +79,8 @@ export const produtos: Produto[] = [
     nome: "Rapadura",
     tipo: "Rapadura",
     categoria: "outro",
-    notaSabor: null,
+    // TODO(placeholder): tamanho e peso, aguardando o produtor
+    descricao: "Rapadura pura, feita 100% de cana-de-açúcar.",
     // TODO(placeholder): foto do produto acabado, aguardando o cliente — ver docs/shot-list.md
     imagens: ["midia/fotos/processo/rapadura-formas-01.jpg"],
     imagemTipo: "foto",

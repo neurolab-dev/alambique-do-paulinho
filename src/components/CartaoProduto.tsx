@@ -41,7 +41,7 @@ export function CartaoProduto({ produto }: { produto: Produto }) {
 
   return (
     <article
-      className={`flex flex-col overflow-hidden rounded-md border transition-all duration-media ease-marca ${
+      className={`flex h-full flex-col overflow-hidden rounded-md border transition-all duration-media ease-marca ${
         vago
           ? "border-dashed border-borda-forte bg-transparent"
           : "border-borda bg-superficie hover:-translate-y-1 hover:border-anel hover:shadow-lg"
@@ -76,9 +76,9 @@ export function CartaoProduto({ produto }: { produto: Produto }) {
         <span className="font-dado text-xs uppercase tracking-[0.16em] text-acento">
           {produto.tipo}
         </span>
-        <h3 className="text-xl text-texto">{produto.nome}</h3>
+        <h3 className="text-lg text-texto min-[400px]:text-xl sm:text-lg lg:text-xl">{produto.nome}</h3>
         <p className="flex-1 text-sm text-texto-suave">
-          {produto.notaSabor ?? "Fale com a gente para saber mais sobre este produto."}
+          {produto.descricao ?? "Fale com a gente para saber mais sobre este produto."}
         </p>
 
         <Botao
