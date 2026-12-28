@@ -12,8 +12,9 @@ export function Produtos() {
       <div className="mx-auto max-w-conteudo px-e6">
         <Revelar>
           <CabecaSecao eyebrow="Produtos" titulo="Direto do alambique">
-            Quatro cachaças, um açúcar e uma rapadura — tudo produzido na fazenda, sem
-            pressa. Mais sabores estão a caminho.
+            Cachaças artesanais com ou sem envelhecimento, açúcar orgânico sem conservantes
+            e rapadura — tudo produzido na fazenda, de forma artesanal. Mais sabores estão
+            a caminho.
           </CabecaSecao>
         </Revelar>
 
