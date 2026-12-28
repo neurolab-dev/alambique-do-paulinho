@@ -26,7 +26,7 @@ export function Hero() {
       <div className="textura-grao" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-conteudo items-center gap-e12 px-e6 pb-e24 lg:grid-cols-[3fr_2fr]">
-        <div className="flex flex-col gap-e6">
+        <div className="flex min-w-0 flex-col gap-e6">
           <h1 className="max-w-[17ch] text-3xl text-carvao">
             Cachaça de alambique, tradicionalmente produzida de forma artesanal
           </h1>
@@ -51,7 +51,7 @@ export function Hero() {
           </Botao>
         </div>
 
-        <div className="flex justify-center lg:justify-end">
+        <div className="flex min-w-0 justify-center lg:justify-end">
           <img
             src={asset("marca/logo.jpg")}
             alt="Alambique do Paulinho"
