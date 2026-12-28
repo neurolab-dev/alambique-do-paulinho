@@ -13,7 +13,9 @@ const DURACAO = 1.4;
 export function ContadorAnos({ desde }: { desde: number }) {
   const anos = new Date().getFullYear() - desde;
   const ref = useRef<HTMLSpanElement>(null);
-  const emVista = useInView(ref, { once: true, margin: "-80px" });
+  // Margem só na vertical: com "-80px" nos quatro lados, o "0" (estreito e
+  // encostado à esquerda no celular) nunca entrava em vista e a conta não começava.
+  const emVista = useInView(ref, { once: true, margin: "-80px 0px" });
   const reduzido = usePrefersReducedMotion();
   const [valor, setValor] = useState(reduzido ? anos : 0);
 
@@ -29,7 +31,7 @@ export function ContadorAnos({ desde }: { desde: number }) {
 
   return (
     <span ref={ref} className="relative inline-block">
-      <span className="tabular-nums">{valor}</span>
+      <span className="tabular-nums">{reduzido ? anos : valor}</span>
       {!reduzido && (
         <motion.span
           className="absolute -bottom-1 left-0 h-[3px] rounded-full bg-cobre-500"

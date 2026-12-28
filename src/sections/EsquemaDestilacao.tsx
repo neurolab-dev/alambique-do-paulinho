@@ -111,20 +111,13 @@ export function EsquemaDestilacao() {
     const corFundo = cor("--palha-100");
 
     let cena: ReturnType<typeof criarCena> | null = null;
-    const observador = new IntersectionObserver(
-      (entradas) => {
-        if (!entradas.some((e) => e.isIntersecting)) return;
-        observador.disconnect();
-        const img = new Image();
-        img.onload = () => {
-          cena = criarCena(img, cor);
-        };
-        img.fetchPriority = "high"; // passa na frente dos frames das outras cenas
-        img.src = asset("alambique/esquema.webp");
-      },
-      { rootMargin: "200% 0px" }
-    );
-    observador.observe(secao);
+    // Pedida já na entrada: quem pula pelo menu encontra a ilustração pronta.
+    const img = new Image();
+    img.onload = () => {
+      cena = criarCena(img, cor);
+    };
+    img.fetchPriority = "high"; // passa na frente dos frames das outras cenas
+    img.src = asset("alambique/esquema.webp");
 
     let cw = 0;
     let ch = 0;
@@ -195,7 +188,8 @@ export function EsquemaDestilacao() {
         const fim = inicios[i + 1] ?? 2;
         const traco = suave(faixa(p, inicios[i], inicios[i] + ACENDE * 0.7));
 
-        if (desktop && traco > 0) {
+        // linhas, números e rótulos apontam para a ilustração: só com ela na tela
+        if (cena && desktop && traco > 0) {
           // linha do cartão até o ponto, que se desenha com a rolagem
           const { direita, y } = LADOS[i];
           const s = direita ? 1 : -1;
@@ -218,7 +212,7 @@ export function EsquemaDestilacao() {
         const numero = numerosRef.current[i];
         if (numero) {
           const pulso = i === atual ? 1 + 0.12 * Math.sin(tempo * 4) : 0.85;
-          numero.style.opacity = String(desktop ? faixa(traco, 0.9, 1) : traco);
+          numero.style.opacity = String(!cena ? 0 : desktop ? faixa(traco, 0.9, 1) : traco);
           numero.style.transform = `translate(${px}px, ${py}px) translate(-50%, -50%) scale(${pulso})`;
         }
         if (cartao) {
@@ -239,7 +233,7 @@ export function EsquemaDestilacao() {
         const meia = el.offsetWidth / 2 + 4;
         // no celular, só os rótulos que cabem inteiros no palco
         const cabe = x > meia - 8 && x < cw - meia + 8 && y > 12 && y < ch - 12;
-        el.style.opacity = String(cabe ? faixa(on[r.etapa], 0.5, 1) : 0);
+        el.style.opacity = String(cena && cabe ? faixa(on[r.etapa], 0.5, 1) : 0);
         el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
       });
     }
@@ -255,7 +249,7 @@ export function EsquemaDestilacao() {
     return () => {
       gsap.ticker.remove(aoTick);
       window.removeEventListener("resize", redimensionar);
-      observador.disconnect();
+      img.onload = null;
       trigger.kill();
     };
   }, [modoEstatico, desktop]);
