@@ -57,8 +57,11 @@ const arquivos = [
   ["marca/rotulos/rotulo-brejeira.jpg", "public/marca/rotulo-brejeira.jpg"],
   ["marca/rotulos/rotulo-umburana.jpg", "public/marca/rotulo-umburana.jpg"],
   ["marca/rotulos/rotulo-capim-santo.jpg", "public/marca/rotulo-capim-santo.jpg"],
-  // logo — raster de trabalho aprovado pelo cliente, vetor final ainda pendente
-  ["marca/logo/logo-teste.jpeg", "public/marca/logo.jpg"],
+  // logo aprovada em 2026-12-28 (versões geradas por marca/logo/final/gerar_versoes.py)
+  ["marca/logo/final/logo.webp", "public/marca/logo.webp"],
+  ["marca/logo/final/logo-pequena.webp", "public/marca/logo-pequena.webp"],
+  ["marca/logo/final/favicon.png", "public/favicon.png"],
+  ["marca/logo/final/apple-touch-icon.png", "public/apple-touch-icon.png"],
   // logo da NeuroLab, usada só no crédito "Desenvolvido por" no rodapé
   ["marca/logo/neurolab/logo-neurolab.png", "public/marca/logo-neurolab.png"],
   // tokens do design system — fonte da verdade fica em marca/design-system/

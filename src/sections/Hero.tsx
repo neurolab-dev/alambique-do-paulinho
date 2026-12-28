@@ -53,7 +53,7 @@ export function Hero() {
 
         <div className="flex min-w-0 justify-center lg:justify-end">
           <img
-            src={asset("marca/logo.jpg")}
+            src={asset("marca/logo.webp")}
             alt="Alambique do Paulinho"
             className="aspect-square w-full max-w-[420px] rounded-full object-cover shadow-2xl"
           />
