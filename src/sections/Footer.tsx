@@ -24,8 +24,11 @@ export function Footer() {
         </p>
 
         <div className="mt-e8 flex flex-wrap items-center justify-between gap-e4 border-t border-carvao/10 pt-e4">
-          <div className="flex flex-wrap gap-e2 font-dado text-xs uppercase tracking-[0.1em] text-cobre-700">
+          {/* separador: traço entre as linhas no celular, ponto na mesma linha a partir de sm */}
+          <div className="flex flex-col items-start gap-e2 font-dado text-xs uppercase tracking-[0.1em] text-cobre-700 sm:flex-row sm:items-center">
             <span>Beba com moderação</span>
+            <span aria-hidden="true" className="h-px w-e8 bg-cobre-700 sm:hidden" />
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
             <span>Venda proibida a menores de 18 anos</span>
           </div>
 
