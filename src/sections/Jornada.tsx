@@ -14,6 +14,8 @@ gsap.registerPlugin(ScrollTrigger);
 const TOTAL_VH = rolagemTotal + 100; // + a tela que fica fixa
 const COR_FUNDO = "#145134"; // verde-700 — mais claro que o verde-900 original, menos pesado
 const LARGURA_COLUNA = 0.46; // fração da largura do canvas ocupada pela imagem
+// Celular: fração da altura da tela até onde vai a foto; o texto começa logo abaixo.
+const alturaFoto = (ch: number) => (ch >= 740 ? 0.58 : 0.52);
 
 /**
  * A jornada cinematográfica: canvas fixo na tela faz o scrub dos frames dos
@@ -54,21 +56,51 @@ export function Jornada() {
 
     function redimensionar() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas!.width = window.innerWidth * dpr;
-      canvas!.height = window.innerHeight * dpr;
+      canvas!.width = canvas!.clientWidth * dpr;
+      canvas!.height = canvas!.clientHeight * dpr;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const alto = canvas!.clientHeight;
+      container!.style.setProperty("--inicio-texto", `${alto * alturaFoto(alto)}px`);
     }
     redimensionar();
     window.addEventListener("resize", redimensionar);
 
-    function desenharFrame(img: HTMLImageElement | undefined, area: "esquerda" | "cheia") {
-      const cw = window.innerWidth;
-      const ch = window.innerHeight;
+    function desenharFrame(img: HTMLImageElement | undefined, foco: number) {
+      const cw = canvas!.clientWidth;
+      const ch = canvas!.clientHeight;
       ctx!.fillStyle = COR_FUNDO;
       ctx!.fillRect(0, 0, cw, ch);
       if (!img) return;
 
-      const boxW = area === "esquerda" ? cw * LARGURA_COLUNA : cw;
+      // Celular e tablet: a foto preenche a parte de cima, abaixo do menu, e
+      // some no verde antes de chegar ao texto — nunca fica atrás dele.
+      if (!desktop) {
+        const topo = document.querySelector("header")?.offsetHeight ?? 0;
+        const base = ch * alturaFoto(ch);
+        const boxH = base - topo;
+        const escala = Math.max(cw / img.naturalWidth, boxH / img.naturalHeight);
+        const recorteW = cw / escala;
+        const recorteH = boxH / escala;
+        ctx!.drawImage(
+          img,
+          (img.naturalWidth - recorteW) / 2,
+          (img.naturalHeight - recorteH) * foco,
+          recorteW,
+          recorteH,
+          0,
+          topo,
+          cw,
+          boxH
+        );
+        const passagem = ctx!.createLinearGradient(0, base - boxH * 0.2, 0, base);
+        passagem.addColorStop(0, "rgba(20,81,52,0)");
+        passagem.addColorStop(1, COR_FUNDO);
+        ctx!.fillStyle = passagem;
+        ctx!.fillRect(0, base - boxH * 0.2, cw, boxH * 0.2 + 1);
+        return;
+      }
+
+      const boxW = cw * LARGURA_COLUNA;
       const escala = Math.min(boxW / img.naturalWidth, ch / img.naturalHeight) * 0.94;
       const w = img.naturalWidth * escala;
       const h = img.naturalHeight * escala;
@@ -102,7 +134,7 @@ export function Jornada() {
       const { beat } = trecho;
       const localT = (p - trecho.entra) / (trecho.sai - trecho.entra);
       const img = frameDisponivel(framesRef.current[beat.chave] ?? [], Math.min(beat.frameCount - 1, Math.max(0, Math.floor(localT * beat.frameCount))));
-      desenharFrame(img, desktop ? "esquerda" : "cheia");
+      desenharFrame(img, beat.foco);
 
       trechos.forEach((b, i) => {
         const el = textRefs.current[i];
@@ -171,23 +203,23 @@ export function Jornada() {
               ref={(el) => {
                 textRefs.current[i] = el;
               }}
-              className="pointer-events-none absolute inset-0 flex items-center px-e6 md:px-e16"
-              style={{ opacity: 0 }}
+              className="pointer-events-none absolute inset-0 flex px-e6 md:px-e16 lg:items-center"
+              style={{ opacity: 0, paddingTop: desktop ? undefined : "var(--inicio-texto)" }}
             >
               <div
                 className={
                   centralizado
-                    ? "mx-auto flex max-w-[62ch] flex-col items-center gap-e4 text-center"
+                    ? "mx-auto flex max-w-[62ch] flex-col items-center gap-e3 pt-e3 text-center"
                     : direita
                       ? "ml-auto flex max-w-[38vw] flex-col items-end gap-e4 text-right"
                       : "mr-auto flex max-w-[38vw] flex-col items-start gap-e4 text-left"
                 }
               >
-                <span className="font-dado text-xs uppercase tracking-[0.18em] text-cobre-300">
+                <span className="font-dado text-xs uppercase tracking-[0.18em] text-garapa-200 lg:text-cobre-300">
                   {beat.numero} / {beat.eyebrow}
                 </span>
-                <h2 className="text-3xl text-palha-100">{beat.titulo}</h2>
-                <p className="max-w-[46ch] text-lg text-palha-200">{beat.corpo}</p>
+                <h2 className="text-2xl text-palha-100 md:text-3xl">{beat.titulo}</h2>
+                <p className="max-w-[46ch] text-base text-palha-200 md:text-lg">{beat.corpo}</p>
               </div>
             </div>
           );

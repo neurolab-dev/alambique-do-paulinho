@@ -15,6 +15,8 @@ export type BeatVideo = {
   titulo: string;
   corpo: string;
   frameCount: number;
+  /** celular: parte da foto que aparece no recorte, de 0 (topo) a 1 (base) */
+  foco: number;
   /** quanto de rolagem o trecho ocupa, em vh */
   rolagem: number;
 };
@@ -30,6 +32,7 @@ export const jornada: BeatVideo[] = [
     // só ~1.7s de filmagem aproveitável (câmera vira pro céu depois) — ver
     // docs/shot-list.md. Por isso menos frames que moenda/resfriamento.
     frameCount: 14,
+    foco: 0.4,
     rolagem: 28,
   },
   {
@@ -39,6 +42,7 @@ export const jornada: BeatVideo[] = [
     titulo: "A cana é moída na hora",
     corpo: "Extraindo o caldo — a garapa — no mesmo dia do corte.",
     frameCount: 79,
+    foco: 0.6,
     rolagem: 118,
   },
   {
@@ -48,6 +52,7 @@ export const jornada: BeatVideo[] = [
     titulo: "Filtrada e posta para descansar",
     corpo: "Antes do envase, a cachaça sai pela bica e esfria em repouso.",
     frameCount: 96,
+    foco: 0.15,
     rolagem: 127,
   },
 ];

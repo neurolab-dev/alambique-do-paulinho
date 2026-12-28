@@ -210,8 +210,8 @@ export function Alambique() {
     let frames: HTMLImageElement[] = [];
     const fotos: Partial<Record<ChavePeca, HTMLImageElement>> = {};
     const observador = new IntersectionObserver(
-      ([entrada]) => {
-        if (!entrada.isIntersecting) return;
+      (entradas) => {
+        if (!entradas.some((e) => e.isIntersecting)) return;
         observador.disconnect();
         for (const c of ORDEM) {
           const img = new Image();

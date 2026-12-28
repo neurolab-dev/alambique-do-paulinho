@@ -99,18 +99,55 @@ export const esquema = {
   titulo: "Do fogo ao copo, em cinco etapas",
   corpo: "Um corte no alambique para ver o que acontece por dentro.",
   alt: "Ilustração do alambique em corte: fogo sob a caldeira com caldo fermentado, vapor subindo, água fria caindo sobre o capacete e a cachaça saindo pela alonga para um copo.",
-  // x e y em fração [0-1] da ilustração
+  // x e y em fração [0-1] da ilustração; o rótulo aparece junto com a etapa
   rotulos: [
-    { texto: "Caldo fermentado", x: 0.6, y: 0.76 },
-    { texto: "Vapor", x: 0.65, y: 0.6 },
-    { texto: "Cachaça", x: 0.16, y: 0.783 },
-    { texto: "Água fria", x: 0.86, y: 0.075 },
+    { texto: "Caldo fermentado", x: 0.6, y: 0.76, etapa: 0 },
+    { texto: "Vapor", x: 0.65, y: 0.6, etapa: 1 },
+    { texto: "Água fria", x: 0.86, y: 0.075, etapa: 2 },
+    { texto: "Cachaça", x: 0.16, y: 0.783, etapa: 4 },
   ],
+  // camera: celular, ponto e aproximação enquanto a etapa é explicada
   etapas: [
-    { titulo: "Aquecimento", corpo: "O caldo fermentado é aquecido na caldeira até entrar em ebulição.", x: 0.835, y: 0.765 },
-    { titulo: "Vaporização", corpo: "O calor transforma parte do líquido em vapor, rico em álcool.", x: 0.791, y: 0.597 },
-    { titulo: "Resfriamento", corpo: "A água fria no capacete retira o calor do vapor.", x: 0.851, y: 0.235 },
-    { titulo: "Condensação", corpo: "O vapor esfria no capacete e vira líquido.", x: 0.546, y: 0.226 },
-    { titulo: "Saída", corpo: "O líquido destilado, a cachaça, é recolhido.", x: 0.172, y: 0.538 },
+    {
+      titulo: "Aquecimento",
+      corpo: "O caldo fermentado é aquecido na caldeira até entrar em ebulição.",
+      x: 0.835,
+      y: 0.765,
+      camera: { x: 0.65, y: 0.8, z: 1.5 },
+    },
+    {
+      titulo: "Vaporização",
+      corpo: "O calor transforma parte do líquido em vapor, rico em álcool.",
+      x: 0.791,
+      y: 0.597,
+      camera: { x: 0.66, y: 0.6, z: 1.6 },
+    },
+    {
+      titulo: "Resfriamento",
+      corpo: "A água fria no capacete retira o calor do vapor.",
+      x: 0.851,
+      y: 0.235,
+      camera: { x: 0.7, y: 0.2, z: 1.6 },
+    },
+    {
+      titulo: "Condensação",
+      corpo: "O vapor esfria no capacete e vira líquido.",
+      x: 0.546,
+      y: 0.226,
+      camera: { x: 0.5, y: 0.34, z: 1.5 },
+    },
+    {
+      titulo: "Saída",
+      corpo: "O líquido destilado, a cachaça, é recolhido.",
+      x: 0.172,
+      y: 0.538,
+      camera: { x: 0.2, y: 0.64, z: 1.6 },
+    },
   ],
 };
+
+/** Quanto de rolagem o esquema ocupa, em vh (sem contar a tela fixa). */
+export const ROLAGEM_ESQUEMA = 440;
+
+/** Em que fração [0-1] da rolagem cada etapa começa, e quando tudo está ligado. */
+export const TEMPO_ESQUEMA = { etapas: [0.06, 0.23, 0.4, 0.56, 0.72], completo: 0.89 };
