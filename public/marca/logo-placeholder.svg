@@ -1,0 +1,16 @@
+<svg width="88" height="106" viewBox="0 0 88 106" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Marca provisória do Alambique do Paulinho">
+  <defs>
+    <linearGradient id="gv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E8C5D"/>
+      <stop offset="1" stop-color="#0B2A1D"/>
+    </linearGradient>
+    <clipPath id="cl"><ellipse cx="44" cy="53" rx="43" ry="52"/></clipPath>
+  </defs>
+  <ellipse cx="44" cy="53" rx="43" ry="52" fill="url(#gv)"/>
+  <g clip-path="url(#cl)">
+    <path d="M-6 44 Q30 26 94 46 L94 72 Q30 54 -6 72 Z" fill="#5E3122"/>
+  </g>
+  <ellipse cx="44" cy="53" rx="43" ry="52" fill="none" stroke="#B87333" stroke-width="1.6"/>
+  <text x="44" y="59" text-anchor="middle" fill="#EFE7D6"
+        font-family="Arial Black, Arial, sans-serif" font-style="italic" font-weight="900" font-size="19">AP</text>
+</svg>

@@ -1,0 +1,93 @@
+/* tokens.css é sincronizado de marca/design-system/tokens/tokens.css via
+   `npm run midia:sync` — não editar aqui, editar na fonte. */
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--f-corpo);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--anel);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* Textura de grão — reaproveitada pelo Hero, pela Jornada e por qualquer
+   bloco escuro que queira o mesmo acabamento do design system. */
+.textura-grao {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+}
+
+/* Deriva lenta e assíncrona das colunas do mosaico do hero — nunca em
+   sincronia entre si, para não parecer um padrão repetido. Ver
+   marca/design-system/05-motion.md. Desligada via .mosaico-parado quando
+   prefers-reduced-motion ou o hero sai da viewport. */
+@keyframes deriva {
+  from {
+    transform: translate3d(0, -4%, 0) scale(1.03);
+  }
+  to {
+    transform: translate3d(0, 4%, 0) scale(1.07);
+  }
+}
+.deriva-a {
+  animation: deriva 19s cubic-bezier(0.22, 0.61, 0.36, 1) infinite alternate;
+}
+.deriva-b {
+  animation: deriva 15s cubic-bezier(0.22, 0.61, 0.36, 1) infinite alternate-reverse;
+}
+.deriva-c {
+  animation: deriva 23s cubic-bezier(0.22, 0.61, 0.36, 1) infinite alternate;
+}
+.mosaico-parado .deriva-a,
+.mosaico-parado .deriva-b,
+.mosaico-parado .deriva-c {
+  animation-play-state: paused;
+}
+
+/* Luz de cobre atrás do alambique (Alambique.tsx). */
+.brilho-cobre {
+  background: radial-gradient(circle, var(--cobre-500) 0%, transparent 68%);
+  filter: opacity(0.42);
+}
