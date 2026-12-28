@@ -1,5 +1,6 @@
 import { Logo } from "@/components/ui/Logo";
 import { CONTATO } from "@/data/contato";
+import { CREDITO } from "@/data/neurolab";
 import { asset } from "@/lib/asset";
 
 /**
@@ -32,16 +33,22 @@ export function Footer() {
             <span>Venda proibida a menores de 18 anos</span>
           </div>
 
-          <div className="flex items-center gap-e2">
-            <span className="font-dado text-xs uppercase tracking-[0.1em] text-carvao/50">
-              Desenvolvido por
+          <a
+            href={CREDITO.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col items-start gap-e1 py-e1 md:items-end"
+          >
+            <span className="flex items-center gap-e2">
+              <span className="font-dado text-xs uppercase tracking-[0.1em] text-carvao/70">
+                {CREDITO.prefixo}
+              </span>
+              <img src={asset("marca/logo-neurolab.png")} alt={CREDITO.nome} className="h-e6 w-auto" />
             </span>
-            <img
-              src={asset("marca/logo-neurolab.png")}
-              alt="NeuroLab"
-              className="h-e6 w-auto"
-            />
-          </div>
+            <span className="text-xs text-carvao/80 underline underline-offset-4 transition-colors group-hover:text-cobre-700">
+              {CREDITO.convite}
+            </span>
+          </a>
         </div>
       </div>
     </footer>
