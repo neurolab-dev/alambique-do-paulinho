@@ -3,14 +3,12 @@ import { Revelar } from "@/components/ui/Revelar";
 import { Botao } from "@/components/ui/Botao";
 import { IconeInstagram } from "@/components/ui/IconeInstagram";
 import { CONTATO } from "@/data/contato";
-
-// TODO(placeholder): sem integração com a API do Instagram nesta fase —
-// grid decorativo até termos posts reais para puxar ou embutir.
-const POSICOES = Array.from({ length: 6 });
+import { fotosInstagram } from "@/data/instagram";
+import { asset } from "@/lib/asset";
 
 export function Instagram() {
   return (
-    <section className="scroll-mt-e8 bg-fundo-alt py-e16">
+    <section id="instagram" className="scroll-mt-e8 bg-fundo-alt py-e16">
       <div className="mx-auto max-w-conteudo px-e6">
         <Revelar>
           <CabecaSecao eyebrow="Siga o processo" titulo={CONTATO.instagram}>
@@ -18,16 +16,27 @@ export function Instagram() {
           </CabecaSecao>
         </Revelar>
 
-        <div className="grid grid-cols-2 gap-e2 sm:grid-cols-3 lg:grid-cols-6">
-          {POSICOES.map((_, indice) => (
-            <div
-              key={indice}
-              className="relative aspect-square overflow-hidden rounded-md bg-carvao"
-            >
-              <div className="textura-grao" />
-            </div>
+        <ul className="grid grid-cols-2 gap-e2 sm:grid-cols-3 lg:grid-cols-6">
+          {fotosInstagram.map((foto) => (
+            <li key={foto.src}>
+              <a
+                href={CONTATO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block aspect-square overflow-hidden rounded-md bg-carvao"
+              >
+                <img
+                  src={asset(foto.src)}
+                  alt={`${foto.alt} (abre o Instagram)`}
+                  width={600}
+                  height={600}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-media motion-safe:group-hover:scale-105"
+                />
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <Revelar>
           <Botao variante="fantasma" href={CONTATO.instagramUrl} className="mt-e8">

@@ -43,6 +43,11 @@ const arquivos = [
   // pessoas
   ["midia/fotos/pessoas/paulinho-moenda-01.jpg", "public/midia/fotos/pessoas/paulinho-moenda-01.jpg"],
   ["midia/fotos/pessoas/paulinho-retrato-bois-01.jpg", "public/midia/fotos/pessoas/paulinho-retrato-bois-01.jpg"],
+  // seção Instagram — cortes quadrados leves (600 px) das fotos da fazenda
+  ...["cana-cortada", "moenda", "caldo", "dorna", "tacho", "rapadura"].map((n) => [
+    `midia/fotos/instagram/${n}.webp`,
+    `public/midia/fotos/instagram/${n}.webp`,
+  ]),
   // vídeos do hero (posters usam as fotos de processo acima) — "destilacao"
   // não sincroniza mais vídeo, só as 2 fotos já extraídas em public/frames/
   ["midia/videos/originais/moenda.mp4", "public/midia/videos/moenda.mp4"],
