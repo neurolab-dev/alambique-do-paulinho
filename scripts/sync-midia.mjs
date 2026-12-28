@@ -60,6 +60,7 @@ const arquivos = [
   // logo aprovada em 2026-12-28 (versões geradas por marca/logo/final/gerar_versoes.py)
   ["marca/logo/final/logo.webp", "public/marca/logo.webp"],
   ["marca/logo/final/logo-pequena.webp", "public/marca/logo-pequena.webp"],
+  ["marca/logo/final/compartilhar.jpg", "public/compartilhar.jpg"],
   ["marca/logo/final/favicon.png", "public/favicon.png"],
   ["marca/logo/final/apple-touch-icon.png", "public/apple-touch-icon.png"],
   // logo da NeuroLab, usada só no crédito "Desenvolvido por" no rodapé
