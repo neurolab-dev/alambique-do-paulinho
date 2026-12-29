@@ -68,7 +68,7 @@ export const produtos: Produto[] = [
     tipo: "Açúcar",
     categoria: "outro",
     descricao:
-      "Feito da garapa da cana moída, que apura no tacho durante várias horas até cristalizar. Depois é espalhado, seco e ensacado. Vendido por quilo.",
+      "Feito da garapa da cana, fervida no tacho por várias horas até chegar ao ponto. O mel escorre e se separa do açúcar cristalizado, que seca ao sol antes de ser ensacado. Vendido por quilo.",
     // TODO(placeholder): foto do produto acabado, aguardando o cliente — ver docs/shot-list.md
     imagens: ["midia/fotos/produtos/acucar-secagem.webp"],
     imagemTipo: "foto",
