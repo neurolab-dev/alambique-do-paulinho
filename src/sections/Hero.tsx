@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section
       id="topo"
-      className="relative flex min-h-screen flex-col justify-end overflow-hidden bg-palha-100 pt-[88px]"
+      className="relative flex min-h-screen flex-col justify-end overflow-hidden bg-palha-100 pt-[104px] lg:pt-[88px]"
     >
       <div
         className="pointer-events-none absolute inset-0"
@@ -25,9 +25,17 @@ export function Hero() {
       />
       <div className="textura-grao" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-conteudo items-center gap-e12 px-e6 pb-e24 lg:grid-cols-[3fr_2fr]">
+      <div className="relative z-10 mx-auto grid w-full max-w-conteudo items-center gap-e8 px-e6 pb-e24 lg:gap-e12 lg:grid-cols-[3fr_2fr]">
+        {/* Em celular e tablet a logo abre a página, menor e acima do título; no computador fica à direita. */}
+        <div className="flex min-w-0 justify-center sm:justify-start lg:order-last lg:justify-end">
+          <img
+            src={asset("marca/logo.webp")}
+            alt="Alambique do Paulinho"
+            className="aspect-square w-[144px] rounded-full object-cover shadow-lg min-[390px]:w-[168px] sm:w-[240px] lg:w-full lg:max-w-[420px] lg:shadow-2xl"
+          />
+        </div>
         <div className="flex min-w-0 flex-col gap-e6">
-          <h1 className="max-w-[17ch] text-3xl text-carvao">
+          <h1 className="max-w-[17ch] text-2xl text-carvao min-[390px]:text-3xl">
             Cachaça de alambique, tradicionalmente produzida de forma artesanal
           </h1>
           <p className="max-w-[56ch] text-sm leading-relaxed text-carvao/80">
@@ -51,13 +59,6 @@ export function Hero() {
           </Botao>
         </div>
 
-        <div className="flex min-w-0 justify-center lg:justify-end">
-          <img
-            src={asset("marca/logo.webp")}
-            alt="Alambique do Paulinho"
-            className="aspect-square w-full max-w-[420px] rounded-full object-cover shadow-2xl"
-          />
-        </div>
       </div>
 
       <div

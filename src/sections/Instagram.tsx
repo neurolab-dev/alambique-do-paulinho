@@ -11,7 +11,7 @@ export function Instagram() {
     <section id="instagram" className="scroll-mt-e8 bg-fundo-alt py-e16">
       <div className="mx-auto max-w-conteudo px-e6">
         <Revelar>
-          <CabecaSecao eyebrow="Siga o processo" titulo={CONTATO.instagram}>
+          <CabecaSecao eyebrow="Siga o processo" titulo={CONTATO.instagram} tituloLongo>
             Bastidores da fazenda, novos lotes e sabores — antes de chegar aqui.
           </CabecaSecao>
         </Revelar>
