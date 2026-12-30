@@ -1,7 +1,9 @@
 import { Logo } from "@/components/ui/Logo";
 import { CONTATO } from "@/data/contato";
+import { AVISO_COOKIES } from "@/data/medicao";
 import { CREDITO } from "@/data/neurolab";
 import { asset } from "@/lib/asset";
+import { reverEscolha } from "@/lib/medicao";
 
 /**
  * Avisos legais (Lei 9.294/96) fixos abaixo. Não remover nem simplificar
@@ -50,6 +52,14 @@ export function Footer() {
             </span>
           </a>
         </div>
+
+        <button
+          type="button"
+          onClick={reverEscolha}
+          className="mt-e4 py-e1 text-xs text-carvao/80 underline underline-offset-4 transition-colors hover:text-cobre-700"
+        >
+          {AVISO_COOKIES.rever}
+        </button>
       </div>
     </footer>
   );

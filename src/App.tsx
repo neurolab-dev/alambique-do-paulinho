@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { AgeGate } from "@/components/AgeGate";
+import { AvisoCookies } from "@/components/AvisoCookies";
 import { Header } from "@/sections/Header";
 import { Hero } from "@/sections/Hero";
 import { Jornada } from "@/sections/Jornada";
@@ -12,9 +14,11 @@ import { CtaFinal } from "@/sections/CtaFinal";
 import { Footer } from "@/sections/Footer";
 
 export default function App() {
+  const [idadeConfirmada, setIdadeConfirmada] = useState(false);
+
   return (
     <>
-      <AgeGate />
+      <AgeGate aoLiberar={() => setIdadeConfirmada(true)} />
       <Header />
       <main>
         <Hero />
@@ -28,6 +32,7 @@ export default function App() {
         <CtaFinal />
       </main>
       <Footer />
+      <AvisoCookies liberado={idadeConfirmada} />
     </>
   );
 }

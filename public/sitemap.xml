@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mapa do site para o Google Search Console. Atualizar o lastmod quando o conteúdo mudar e o endereço ao adotar domínio próprio. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://neurolab-dev.github.io/alambique-do-paulinho/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+</urlset>

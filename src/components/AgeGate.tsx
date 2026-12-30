@@ -10,7 +10,7 @@ const CHAVE_STORAGE = "alambique-idade-confirmada";
  * publicidade de bebida alcoólica. Não remover nem simplificar sem decisão
  * explícita do cliente (ver CLAUDE.md, seção "Obrigações legais").
  */
-export function AgeGate() {
+export function AgeGate({ aoLiberar }: { aoLiberar: () => void }) {
   const [aberto, setAberto] = useState(false);
   const [pronto, setPronto] = useState(false);
   const dialogoRef = useRef<HTMLDivElement>(null);
@@ -19,6 +19,7 @@ export function AgeGate() {
   useEffect(() => {
     const confirmado = window.localStorage.getItem(CHAVE_STORAGE) === "sim";
     setAberto(!confirmado);
+    if (confirmado) aoLiberar();
     setPronto(true);
   }, []);
 
@@ -54,6 +55,7 @@ export function AgeGate() {
   function confirmar() {
     window.localStorage.setItem(CHAVE_STORAGE, "sim");
     setAberto(false);
+    aoLiberar();
     elementoAnteriorFoco.current?.focus();
   }
 
