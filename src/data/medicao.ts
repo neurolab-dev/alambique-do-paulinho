@@ -1,5 +1,5 @@
 /** Google Analytics do Alambique. O código é público por natureza, não é senha. */
-export const ANALYTICS_ID = "G-TV0ERW9Y2Y";
+export const ANALYTICS_ID = "G-Z4MYEXM2NJ";
 
 export const AVISO_COOKIES = {
   rotulo: "Aviso de cookies",
